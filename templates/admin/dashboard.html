@@ -1,0 +1,157 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Панель управления{% endblock %}
+
+{% block extra_head %}
+<style>
+    /* Переопределяем поведение колонок Bootstrap */
+    .row {
+        flex-direction: column !important;
+    }
+
+    .col-md-3,
+    .col-md-9 {
+        width: 100% !important;
+        max-width: 100% !important;
+        flex: 0 0 100% !important;
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    /* Приветствие сверху по центру */
+    .col-md-9 {
+        text-align: center;
+        margin-bottom: 2rem;
+        order: 1;
+    }
+
+    .col-md-9 h3 {
+        font-size: 2.2rem;
+        font-weight: 700;
+        color: #333;
+        margin-bottom: 0.5rem;
+    }
+
+    .col-md-9 p {
+        font-size: 1.2rem;
+        color: #6c757d;
+        margin-bottom: 0;
+    }
+
+    /* Меню под приветствием */
+    .col-md-3 {
+        order: 2;
+    }
+
+    /* Превращаем список в сетку карточек */
+    .list-group {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1rem;
+        background: transparent;
+        box-shadow: none;
+        border-radius: 0;
+    }
+
+    /* Каждый пункт как отдельная карточка с серым фоном */
+    .list-group-item {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        background: #f8f9fa;
+        /* светло-серый фон */
+        border: 1px solid rgba(0, 0, 0, 0.125) !important;
+        border-radius: 12px !important;
+        padding: 1.2rem 1.5rem;
+        font-weight: 600;
+        font-size: 1.1rem;
+        color: #495057;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+        transition: all 0.2s ease;
+        border-left: 4px solid transparent;
+        margin-bottom: 0 !important;
+    }
+
+    .list-group-item:hover {
+        background: #ffffff;
+        /* при наведении белый */
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        border-left-color: #dc3545;
+        color: #dc3545;
+    }
+
+    /* Общие стили для иконок FontAwesome */
+    .list-group-item::before {
+        font-family: "Font Awesome 6 Free";
+        font-weight: 900;
+        font-size: 1.5rem;
+        margin-right: 15px;
+        color: #dc3545;
+        display: inline-block;
+        width: 1.5rem;
+        text-align: center;
+    }
+
+    /* Подходящие иконки для каждого пункта */
+    .list-group-item:nth-child(1)::before {
+        content: "\f21c";
+    }
+
+    .list-group-item:nth-child(2)::before {
+        content: "\f7d9";
+    }
+
+    .list-group-item:nth-child(3)::before {
+        content: "\f05a";
+    }
+
+    .list-group-item:nth-child(4)::before {
+        content: "\f0d1";
+    }
+
+    .list-group-item:nth-child(5)::before {
+        content: "\f590";
+    }
+
+    .list-group-item:nth-child(6)::before {
+        content: "\f013";
+    }
+
+    /* Адаптивность для мобильных */
+    @media (max-width: 576px) {
+        .list-group {
+            grid-template-columns: 1fr;
+        }
+
+        .list-group-item {
+            padding: 1rem;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-3">
+        <div class="list-group">
+            <a href="{{ url_for('admin_moto_list') }}" class="list-group-item list-group-item-action">Мотоциклы
+                (редактирование)</a>
+            <a href="{{ url_for('admin_services_list') }}" class="list-group-item list-group-item-action">Услуги
+                (редактирование)</a>
+            <a href="{{ url_for('admin_how_to_buy_list') }}" class="list-group-item list-group-item-action">Контент "Как
+                купить" (редактирование)</a>
+            <a href="{{ url_for('admin_orders_list') }}" class="list-group-item list-group-item-action">Заказы
+                (просмотр)</a>
+            <a href="{{ url_for('admin_call_requests') }}" class="list-group-item list-group-item-action">Заявки на
+                звонок</a>
+            <a href="{{ url_for('admin_service_requests') }}" class="list-group-item list-group-item-action">Заявки на
+                сервис</a>
+        </div>
+    </div>
+    <div class="col-md-9">
+        <h3>Добро пожаловать, администратор!</h3>
+        <p>Выберите раздел для управления.</p>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "admin/base.html" %}
+{% block title %}Заявки на сервис{% endblock %}
+{% block content %}
+    <h2>Заявки на сервис</h2>
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Модель</th>
+                <th>Контакт</th>
+                <th>Телефон</th>
+                <th>Желаемая дата</th>
+                <th>Дата заявки</th>
+                <th>Статус</th>
+                <th>Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for req in requests %}
+            <tr>
+                <td>{{ req[0] }}</td>
+                <td>{{ req[1] }}</td>
+                <td>{{ req[2] }}</td>
+                <td>{{ req[3] }}</td>
+                <td>{{ req[4] }}</td>
+                <td>{{ req[5] }}</td>
+                <td>{{ req[6] }}</td>
+                <td><a href="{{ url_for('admin_service_request_detail', req_id=req[0]) }}" class="btn btn-sm btn-info">Просмотр</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

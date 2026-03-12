@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакты — MotoSphere</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style_css/css.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style_css/contacts.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+
+<body>
+    <div class="page-wrapper">
+        <!-- Шапка с навигацией -->
+        <header>
+            <div class="header-container">
+                <nav>
+                    <ul>
+                        <li><a href="{{ url_for('index') }}">Главная</a></li>
+                        <li class="has-submenu">
+                            <a href="{{ url_for('catalog') }}">Каталог</a>
+                        </li>
+                        <li><a href="{{ url_for('contacts') }}">Контакты</a></li>
+                        <li><a href="{{ url_for('services') }}">Услуги</a></li>
+                        <li><a href="{{ url_for('sale') }}">Акции</a></li>
+                        <li><a href="{{ url_for('how_to_buy') }}">Как купить</a></li>
+                        <li><a href="{{ url_for('basket') }}" id="cartLink"><i class="fas fa-shopping-cart"></i>
+                                Корзина</a></li>
+                        <li><a href="{{ url_for('selected_products') }}" id="favoritesLink"><i class="far fa-heart"></i>
+                                Избранные товары</a></li>
+                        <li><a href="{{ url_for('cabinet') }}" id="profileLink"><i class="fas fa-user"></i> Личный
+                                кабинет</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Контейнер для кнопок (расположен под шапкой) -->
+        <div class="actions-container">
+            <div class="header-actions">
+                <a href="#" id="callRequestLink">Заказать звонок</a>
+                <a href="{{ url_for('authorization') }}">Вход/Регистрация</a>
+            </div>
+        </div>
+
+        <video autoplay muted loop id="bg-video">
+            <source src="{{ url_for('static', filename='image/fstibnpt793wtniquxtmfc1gcwx9eewm.mp4') }}"
+                type="video/mp4">
+            Ваш браузер не поддерживает видео.
+        </video>
+
+
+        <!-- Контакты -->
+        <div id="contacts" class="page">
+            <h1>Контакты</h1>
+            <div class="contact-info">
+                <div class="contact-address">
+                    <p><strong>📍 Наш адрес:</strong> г. Владимир, ул. Куйбышева, д. 22 Б</p>
+                    <a class="address"
+                        href="https://yandex.ru/maps/192/vladimir/house/ulitsa_kuybysheva_22b/YEkYdQ5mTEwFQFtsfX12cX5iZA==/?ll=40.396591%2C56.170210&z=16.78"
+                        target="_blank">
+                        Открыть Яндекс Карты с меткой
+                    </a>
+                </div>
+                <p>📞 <strong>Телефон:</strong> +7 (900) 475-38-38</p>
+                <p>✉️ <strong>Email:</strong>
+                    <a class="Email" href="mailto:aleksandria1@mail.ru">MotoSphere@mail.ru</a>
+                </p>
+                <p>🕒 <strong>Режим работы:</strong> пн-пт 09:00–18:45; сб,вс 09:00–16:45</p>
+            </div>
+        </div>
+    </div>
+    <button id="soundToggle" class="sound-btn">
+        <i class="fas fa-volume-mute"></i>
+    </button>
+    <!-- Футер -->
+    <div class="footer-bottom">
+        <div class="half">&copy;2026 |MotoSphere &trade;</div>
+        <div class="half_text_right">All rights reserved</div>
+    </div>
+    <!-- Модальное окно заказа звонка -->
+    <div id="callModal" class="modal-call">
+        <div class="modal-call-content">
+            <span class="close-call-modal">&times;</span>
+            <h2>Заказать звонок</h2>
+            <form id="callRequestForm">
+                <div class="form-group">
+                    <label for="callName">Имя *</label>
+                    <input type="text" id="callName" name="name" required placeholder="Введите ваше имя">
+                </div>
+                <div class="form-group">
+                    <label for="callPhone">Номер телефона *</label>
+                    <input type="tel" id="callPhone" name="phone" required placeholder="+7 (999) 999-99-99">
+                </div>
+                <div class="form-checkbox">
+                    <input type="checkbox" id="agreePersonal" name="agree_personal" required>
+                    <label for="agreePersonal">Согласие на обработку персональных данных *</label>
+                </div>
+                <div class="form-checkbox">
+                    <input type="checkbox" id="agreeMarketing" name="agree_marketing">
+                    <label for="agreeMarketing">Согласие на получение рекламных материалов</label>
+                </div>
+                <button type="submit" class="btn-submit-call">Отправить заявку</button>
+            </form>
+        </div>
+        <script src="{{ url_for('static', filename='script_js/js.js') }}"></script>
+        <script src="{{ url_for('static', filename='script_js/contacts.js') }}"></script>
+
+</body>
+
+</html>

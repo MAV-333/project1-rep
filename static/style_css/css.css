@@ -1,0 +1,441 @@
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-image: url('../image/259718.jpg');
+    background-size: cover;
+    background-attachment: fixed;
+    font-family: Arial, Helvetica, sans-serif;
+    overflow-x: auto;
+}
+
+.page-wrapper {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    width: 100%;
+}
+
+/*  ШАПКА НА ВСЮ ШИРИНУ  */
+header {
+    width: 100%;
+    background-color: rgb(55, 53, 53);
+}
+
+.header-container,
+.actions-container {
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 10px 20px;
+    width: 100%;
+}
+
+/*  НАВИГАЦИЯ */
+nav {
+    display: flex;
+    width: 100%;
+    margin-bottom: 15px;
+}
+
+nav ul {
+    display: flex;
+    justify-content: space-evenly;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+}
+
+nav li {
+    white-space: nowrap;
+    position: relative;
+}
+
+nav a {
+    font-family: Arial, Helvetica, sans-serif;
+    text-decoration: none;
+    padding: 10px 5px;
+    font-size: 18px;
+    color: white;
+    display: block;
+    transition: background-color 0.3s;
+}
+
+nav a:hover {
+    text-decoration: underline;
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/*  КОНТЕЙНЕР ДЛЯ КНОПОК  */
+.actions-container {
+    padding-top: 0;
+    padding-bottom: 10px;
+}
+
+.header-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.header-actions a {
+    background-color: rgb(121, 40, 13);
+    border: 1px solid black;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-decoration: none;
+    font-size: 19px;
+    transition: background-color 0.3s;
+    white-space: nowrap;
+    width: 210px;
+    height: 45px;
+}
+
+.header-actions a:hover {
+    background-color: rgb(150, 50, 20);
+}
+
+/* ОСНОВНОЙ КОНТЕЙНЕР  */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    width: 100%;
+}
+
+/* ЗАГОЛОВОК РАЗДЕЛА  */
+.section-title {
+    margin: 0 auto 30px;
+    font-weight: bold;
+    color: #d43f11;
+    text-align: center;
+    font-size: 45px;
+}
+
+/*  ОСНОВНОЙ КОНТЕНТ  */
+main {
+    flex: 1 0 auto;
+    width: 100%;
+}
+
+/*  ФУТЕР  */
+.footer-bottom {
+    background-color: #222;
+    color: #888;
+    border-top: 2px solid #666;
+    padding: 10px 20px;
+    width: 100%;
+}
+
+/* Универсальный контейнер футера */
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.footer-left,
+.footer-right {
+    font-size: 14px;
+}
+
+/* Для обратной совместимости */
+.half {
+    flex: 1;
+    font-size: 14px;
+}
+
+.half_text_right {
+    flex: 1;
+    text-align: right;
+    font-size: 14px;
+}
+
+/* ВСПОМОГАТЕЛЬНЫЕ КЛАССЫ */
+.btn {
+    display: inline-block;
+    background: rgb(121, 40, 13);
+    color: white;
+    padding: 12px 30px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: rgb(150, 50, 20);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+}
+
+.notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background-color: #ff5722;
+    color: white;
+    padding: 15px 25px;
+    border-radius: 5px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    display: none;
+    z-index: 9999;
+    align-items: center;
+    gap: 10px;
+    max-width: 400px;
+}
+
+.notification.show {
+    display: flex;
+    animation: slideInRight 0.9s ease;
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(50%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.cart-counter,
+.favorites-counter {
+    color: #ff0000;
+    margin-left: 5px;
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+.loading {
+    text-align: center;
+    padding: 40px;
+    font-size: 18px;
+    color: #666;
+}
+
+/* АДАПТИВНОСТЬ  */
+@media (max-width: 768px) {
+    .header-actions {
+        align-items: center;
+    }
+
+    .header-actions a {
+        width: 100%;
+        max-width: 210px;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    nav li {
+        margin: 5px;
+    }
+
+    .notification {
+        min-width: 90%;
+        font-size: 16px;
+    }
+}
+
+
+
+/* Модальное окно заказа звонка */
+.modal-call {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-call.show {
+    display: flex;
+}
+
+.modal-call-content {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    border: 2px solid red;
+    max-width: 450px;
+    width: 90%;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    animation: fadeInModal 0.3s ease;
+}
+
+@keyframes fadeInModal {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.close-call-modal {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 28px;
+    font-weight: bold;
+    color: #999;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.close-call-modal:hover {
+    color: #ff5722;
+}
+
+.modal-call-content h2 {
+    color: #333;
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 24px;
+    border-bottom: 2px solid rgb(121, 40, 13);
+    padding-bottom: 10px;
+}
+
+#callRequestForm .form-group {
+    margin-bottom: 15px;
+}
+
+#callRequestForm label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: #333;
+}
+
+#callRequestForm input[type="text"],
+#callRequestForm input[type="tel"] {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: border-color 0.3s;
+    box-sizing: border-box;
+}
+
+#callRequestForm input:focus {
+    border-color: rgb(121, 40, 13);
+    outline: none;
+}
+
+#callRequestForm .form-checkbox {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+#callRequestForm .form-checkbox input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+}
+
+#callRequestForm .form-checkbox label {
+    font-weight: normal;
+    font-size: 14px;
+    color: #555;
+    line-height: 1.4;
+}
+
+.btn-submit-call {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, rgb(121, 40, 13) 0%, rgb(150, 50, 20) 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+}
+
+.btn-submit-call:hover {
+    background: linear-gradient(135deg, rgb(150, 50, 20) 0%, rgb(180, 60, 25) 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(121, 40, 13, 0.3);
+}
+
+.btn-submit-call:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.product-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 1rem;
+}
+
+/* Адаптация для мобильных */
+@media (max-width: 768px) {
+    .sound-btn {
+        bottom: 20px;
+        right: 20px;
+        width: 50px;
+        height: 50px;
+        font-size: 20px;
+    }
+}
+
+/* для кнопоки выход */
+.header-actions a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding-top: 7px;
+}
+
+
+
+#logoutBtn {
+    padding: 10px 15px;
+    display: inline-block;
+    line-height: 1;
+
+}

@@ -1,0 +1,33 @@
+{% extends "admin/base.html" %}
+{% block title %}Услуги{% endblock %}
+{% block content %}
+    <h2>Список услуг</h2>
+    <a href="{{ url_for('admin_services_new') }}" class="btn btn-success mb-3">Добавить услугу</a>
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Название</th>
+                <th>Иконка</th>
+                <th>Порядок</th>
+                <th>Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in items %}
+            <tr>
+                <td>{{ item[0] }}</td>
+                <td>{{ item[1] }}</td>
+                <td><i class="fas {{ item[2] }}"></i> {{ item[2] }}</td>
+                <td>{{ item[3] }}</td>
+                <td>
+                    <a href="{{ url_for('admin_services_edit', id=item[0]) }}" class="btn btn-sm btn-warning">Редактировать</a>
+                    <form action="{{ url_for('admin_services_delete', id=item[0]) }}" method="post" style="display:inline;">
+                        <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Удалить услугу?')">Удалить</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

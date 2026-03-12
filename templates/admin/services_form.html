@@ -1,0 +1,25 @@
+{% extends "admin/base.html" %}
+{% block title %}{% if service %}Редактировать{% else %}Добавить{% endif %} услугу{% endblock %}
+{% block content %}
+    <h2>{% if service %}Редактировать услугу{% else %}Добавить новую услугу{% endif %}</h2>
+    <form method="post">
+        <div class="mb-3">
+            <label for="title" class="form-label">Название *</label>
+            <input type="text" class="form-control" id="title" name="title" value="{{ service.title if service else '' }}" required>
+        </div>
+        <div class="mb-3">
+            <label for="description" class="form-label">Описание *</label>
+            <textarea class="form-control" id="description" name="description" rows="5" required>{{ service.description if service else '' }}</textarea>
+        </div>
+        <div class="mb-3">
+            <label for="icon" class="form-label">Иконка (класс FontAwesome, например "fa-truck")</label>
+            <input type="text" class="form-control" id="icon" name="icon" value="{{ service.icon if service else '' }}" placeholder="fa-truck">
+        </div>
+        <div class="mb-3">
+            <label for="sort_order" class="form-label">Порядок сортировки (число)</label>
+            <input type="number" class="form-control" id="sort_order" name="sort_order" value="{{ service.sort_order if service else 0 }}">
+        </div>
+        <button type="submit" class="btn btn-primary">Сохранить</button>
+        <a href="{{ url_for('admin_services_list') }}" class="btn btn-secondary">Отмена</a>
+    </form>
+{% endblock %}

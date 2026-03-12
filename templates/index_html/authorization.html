@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход в систему</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style_css/authorization.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style_css/login_or_registration.css') }}">
+</head>
+
+<body>
+    <div class="login-container">
+        <div class="login-header">
+            <h2>Вход в аккаунт</h2>
+            <p>Введите свои учетные данные</p>
+        </div>
+
+        <!-- Блок для сообщений об ошибках -->
+        <div id="errorMessage" class="error-message"></div>
+        <!-- Блок форма-->
+        <form id="loginForm" onsubmit="return submitLogin(event)">
+            <div class="form-row">
+                <label for="login">Логин</label>
+                <input type="text" id="login" name="login" placeholder="Введите логин" required autocomplete="username">
+            </div>
+
+            <div class="form-row">
+                <label for="password">Пароль</label>
+                <input type="password" id="password" name="password" placeholder="Введите пароль" required
+                    autocomplete="current-password">
+                <div class="password-toggle">
+                    <input type="checkbox" id="showPassword">
+                    <label for="showPassword">Показать пароль</label>
+                </div>
+            </div>
+
+            <div class="remember-forgot">
+                <div class="remember-me">
+                    <input type="checkbox" id="remember" name="remember">
+                    <label for="remember">Запомнить меня</label>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="butr">
+                    <i class="fas fa-sign-in-alt"></i>
+                    Войти
+                </button>
+
+                <button type="button" class="but_back" onclick="history.back()">
+                    <i class="fas fa-arrow-left"></i>
+                    Назад
+                </button>
+            </div>
+
+            <div class="register-link">
+                <p>Еще нет аккаунта? <a class="register"
+                        href="{{ url_for('registration_page') }}">Зарегистрироваться</a></p>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        window.profile = "{{ url_for('profile') }}";
+        window.authorizationUrl = "{{ url_for('authorization') }}";
+    </script>
+    <script src="{{ url_for('static', filename='script_js/login.js') }}"></script>
+</body>
+
+</html>

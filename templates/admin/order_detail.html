@@ -1,0 +1,58 @@
+{% extends "admin/base.html" %}
+{% block title %}Заказ #{{ order.order_number }}{% endblock %}
+{% block content %}
+    <h2>Детали заказа #{{ order.order_number }}</h2>
+    <div class="card mb-4">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            Информация о заказе
+            <form action="{{ url_for('admin_order_delete', order_id=order.id) }}" method="post" style="display:inline;">
+                <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Удалить заказ?')">Удалить заказ</button>
+            </form>
+        </div>
+        <div class="card-body">
+            <p><strong>Клиент:</strong> {{ order.full_name }}</p>
+            <p><strong>Телефон:</strong> {{ order.phone }}</p>
+            <p><strong>Email:</strong> {{ order.email }}</p>
+            <p><strong>Город:</strong> {{ order.city }}</p>
+            <p><strong>Адрес:</strong> {{ order.address }}</p>
+            <p><strong>Способ оплаты:</strong> {{ order.payment_method }}</p>
+            <p><strong>Способ доставки:</strong> {{ order.delivery_method }}</p>
+            <p><strong>Комментарий:</strong> {{ order.comments }}</p>
+            <p><strong>Дата:</strong> {{ order.created_at }}</p>
+            <p><strong>Статус:</strong>
+                <form action="{{ url_for('admin_order_update_status', order_id=order.id) }}" method="post" class="d-inline">
+                    <select name="status" onchange="this.form.submit()">
+                        <option value="new" {% if order.status =='new' %}selected{% endif %}>Новый</option>
+                        <option value="processing" {% if order.status =='processing' %}selected{% endif %}>В обработке</option>
+                        <option value="shipped" {% if order.status =='shipped' %}selected{% endif %}>Отправлен</option>
+                        <option value="delivered" {% if order.status =='delivered' %}selected{% endif %}>Доставлен</option>
+                        <option value="cancelled" {% if order.status =='cancelled' %}selected{% endif %}>Отменен</option>
+                    </select>
+                </form>
+            </p>
+            <p><strong>Общая сумма:</strong> {{ order.total_amount }} ₽</p>
+        </div>
+    </div>
+    <h3>Товары в заказе</h3>
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Товар</th>
+                <th>Количество</th>
+                <th>Цена</th>
+                <th>Сумма</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in items %}
+            <tr>
+                <td>{{ item[0] }}</td>
+                <td>{{ item[1] }}</td>
+                <td>{{ item[2] }} ₽</td>
+                <td>{{ item[3] }} ₽</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <a href="{{ url_for('admin_orders_list') }}" class="btn btn-secondary">Назад к списку</a>
+{% endblock %}

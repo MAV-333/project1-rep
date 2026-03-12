@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Оформление заказа</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style_css/css.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style_css/making_an_order.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="page-wrapper">
+        <!-- Шапка с навигацией -->
+        <header>
+            <div class="header-container">
+                <nav>
+                    <ul>
+                        <li><a href="{{ url_for('index') }}">Главная</a></li>
+                        <li class="has-submenu">
+                            <a href="{{ url_for('catalog') }}">Каталог</a>
+                        </li>
+                        <li><a href="{{ url_for('contacts') }}">Контакты</a></li>
+                        <li><a href="{{ url_for('services') }}">Услуги</a></li>
+                        <li><a href="{{ url_for('sale') }}">Акции</a></li>
+                        <li><a href="{{ url_for('how_to_buy') }}">Как купить</a></li>
+                        <li><a href="{{ url_for('basket') }}" id="cartLink"><i class="fas fa-shopping-cart"></i>
+                                Корзина</a></li>
+                        <li><a href="{{ url_for('selected_products') }}" id="favoritesLink"><i class="far fa-heart"></i>
+                                Избранные товары</a></li>
+                        <li><a href="{{ url_for('cabinet') }}" id="profileLink"><i class="fas fa-user"></i> Личный
+                                кабинет</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Контейнер для кнопок (расположен под шапкой) -->
+        <div class="header-actions">
+            <a href="#" id="callRequestLink">Заказать звонок</a>
+            <a href="{{ url_for('authorization') }}" id="loginLink">Вход/Регистрация</a>
+            <a href="#" id="logoutBtn" style="display: none;">Выход</a>
+        </div>
+
+        <main class="container">
+            <p class="section-title">Оформление заказа</p>
+
+            <div class="checkout-container">
+                <div class="checkout-content">
+                    <div class="checkout-form-section">
+                        <h2 class="form-title">Данные покупателя</h2>
+
+                        <form id="checkoutForm" class="checkout-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="fullName">ФИО *</label>
+                                    <input type="text" id="fullName" name="fullName" required
+                                        placeholder="Иванов Иван Иванович">
+                                </div>
+                                <div class="form-group">
+                                    <label for="phone">Телефон *</label>
+                                    <input type="tel" id="phone" name="phone" required placeholder="+7 (999) 999-99-99">
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="email">Email *</label>
+                                    <input type="email" id="email" name="email" required placeholder="example@mail.ru">
+                                </div>
+                                <div class="form-group">
+                                    <label for="city">Город</label>
+                                    <input type="text" id="city" name="city" placeholder="Москва">
+                                </div>
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label for="address">Адрес доставки</label>
+                                <textarea id="address" name="address" rows="3"
+                                    placeholder="Улица, дом, квартира"></textarea>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="paymentMethod">Способ оплаты</label>
+                                    <select id="paymentMethod" name="paymentMethod">
+                                        <option value="cash">Наличными при получении</option>
+                                        <option value="card_courier">SberPay / MirPay</option>
+                                        <option value="installment">СБП по QR‑коду</option>
+                                        <option value="installment">Картой в магазине</option>
+                                        <option value="installment">Безналичный расчёт</option>
+
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="deliveryMethod">Способ получения</label>
+                                    <select id="deliveryMethod" name="deliveryMethod">
+                                        <option value="pickup">Самовывоз из магазина</option>
+                                        <option value="courier">Доставка курьером</option>
+                                        <option value="post">ПЭК</option>
+                                        <option value="post">Деловые Линии</option>
+                                        <option value="post">КИТ</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label for="comments">Комментарии к заказу</label>
+                                <textarea id="comments" name="comments" rows="4"
+                                    placeholder="Дополнительные пожелания..."></textarea>
+                            </div>
+
+                            <div class="form-checkbox">
+                                <input type="checkbox" id="agreeTerms" name="agreeTerms" required>
+                                <label for="agreeTerms">Я согласен с условиями обработки персональных данных и политикой
+                                    конфиденциальности</label>
+                            </div>
+
+                            <div class="form-checkbox">
+                                <input type="checkbox" id="subscribe" name="subscribe">
+                                <label for="subscribe">Подписаться на новости и акции</label>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="order-summary-section">
+                        <h2 class="summary-title">Ваш заказ</h2>
+                        <div id="orderItems" class="order-items">
+                            <!-- Товары будут загружены через JS -->
+                        </div>
+                        <div class="order-total">
+                            <div class="total-row">
+                                <span>Товаров:</span>
+                                <span id="totalItems">0 шт.</span>
+                            </div>
+                            <div class="total-row">
+                                <span>Сумма:</span>
+                                <span id="subtotal">0 ₽</span>
+                            </div>
+                            <div class="total-row final">
+                                <span>Итого к оплате:</span>
+                                <span id="totalAmount">0 ₽</span>
+                            </div>
+                        </div>
+
+                        <button id="placeOrderBtn" class="place-order-btn">
+                            <i class="fas fa-check-circle"></i> Подтвердить заказ
+                        </button>
+
+                        <div class="secure-payment">
+                            <i class="fas fa-lock"></i>
+                            <span>Безопасная оплата. Ваши данные защищены</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="successModal" class="modal" style="display: none;">
+                <div class="modal-content">
+                    <div class="modal-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h3>Заказ успешно оформлен!</h3>
+                    <!-- Здесь номер заказа и дата -->
+                    <p id="orderNumber"></p>
+                    <p id="orderDate" style="margin-top: 10px;"></p>
+
+                    <p>Мы свяжемся с вами в ближайшее время для подтверждения заказа.</p>
+                    <p>Детали заказа отправлены на указанный email.</p>
+                    <div class="modal-buttons">
+                        <button id="continueShoppingBtn" class="modal-btn">Продолжить покупки</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Блок о преимуществах регистрации -->
+        <div class="benefits-box">
+            <h3>Хотите отслеживать заказы?</h3>
+            <p>Зарегистрируйтесь или войдите в аккаунт, чтобы:</p>
+            <ul>
+                <li>Просматривать историю заказов</li>
+                <li>Отслеживать статус доставки в реальном времени</li>
+                <li>Получать персональные предложения</li>
+            </ul>
+            <a href="{{ url_for('authorization') }}" class="btn">Вход/Регистрация</a>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="half">&copy;2026 |MotoSphere &trade;</div>
+            <div class="half_text_right">All rights reserved</div>
+        </div>
+    </div>
+    <!-- Модальное окно заказа звонка -->
+    <div id="callModal" class="modal-call">
+        <div class="modal-call-content">
+            <span class="close-call-modal">&times;</span>
+            <h2>Заказать звонок</h2>
+            <form id="callRequestForm">
+                <div class="form-group">
+                    <label for="callName">Имя *</label>
+                    <input type="text" id="callName" name="name" required placeholder="Введите ваше имя">
+                </div>
+                <div class="form-group">
+                    <label for="callPhone">Номер телефона *</label>
+                    <input type="tel" id="callPhone" name="phone" required placeholder="+7 (999) 999-99-99">
+                </div>
+                <div class="form-checkbox">
+                    <input type="checkbox" id="agreePersonal" name="agree_personal" required>
+                    <label for="agreePersonal">Согласие на обработку персональных данных *</label>
+                </div>
+                <div class="form-checkbox">
+                    <input type="checkbox" id="agreeMarketing" name="agree_marketing">
+                    <label for="agreeMarketing">Согласие на получение рекламных материалов</label>
+                </div>
+                <button type="submit" class="btn-submit-call">Отправить заявку</button>
+            </form>
+        </div>
+    </div>
+    <script>
+        window.catalogUrl = "{{ url_for('catalog') }}";
+    </script>
+    <script src="{{ url_for('static', filename='script_js/js.js') }}"></script>
+    <script src="{{ url_for('static', filename='script_js/checkout.js') }}"></script>
+</body>
+
+</html>

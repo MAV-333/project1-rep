@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Услуги</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style_css/services.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style_css/css.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+</head>
+
+<body>
+    <div class="page-wrapper">
+        <!-- Шапка с навигацией -->
+        <header>
+            <div class="header-container">
+                <nav>
+                    <ul>
+                        <li><a href="{{ url_for('index') }}">Главная</a></li>
+                        <li class="has-submenu">
+                            <a href="{{ url_for('catalog') }}">Каталог</a>
+                        </li>
+                        <li><a href="{{ url_for('contacts') }}">Контакты</a></li>
+                        <li><a href="{{ url_for('services') }}">Услуги</a></li>
+                        <li><a href="{{ url_for('sale') }}">Акции</a></li>
+                        <li><a href="{{ url_for('how_to_buy') }}">Как купить</a></li>
+                        <li><a href="{{ url_for('basket') }}" id="cartLink"><i class="fas fa-shopping-cart"></i>
+                                Корзина</a></li>
+                        <li><a href="{{ url_for('selected_products') }}" id="favoritesLink"><i class="far fa-heart"></i>
+                                Избранные товары</a></li>
+                        <li><a href="{{ url_for('cabinet') }}" id="profileLink"><i class="fas fa-user"></i> Личный
+                                кабинет</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Контейнер для кнопок (расположен под шапкой) -->
+        <div class="actions-container">
+            <div class="header-actions">
+                <a href="#" id="callRequestLink">Заказать звонок</a>
+                <a href="{{ url_for('authorization') }}">Вход/Регистрация</a>
+            </div>
+        </div>
+
+        <main>
+            <div class="container">
+                <h1 class="section-title">Наши услуги</h1>
+                <div id="services-list" class="services-grid">
+                    <!-- Сюда будут загружаться услуги из БД -->
+                    <div class="loading">Загрузка услуг...</div>
+                </div>
+
+                <h2 class="section-title" style="margin-top: 50px;">Запись на сервисное обслуживание или ремонт</h2>
+                <div class="service-form-container">
+                    <form id="serviceRequestForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="brand_model">Марка и модель *</label>
+                                <input type="text" id="brand_model" name="brand_model" required
+                                    placeholder="Например, Honda CBR600RR">
+                            </div>
+                            <div class="form-group">
+                                <label for="year">Год выпуска</label>
+                                <input type="number" id="year" name="year" placeholder="2020" min="1900" max="2026">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="mileage">Пробег (км)</label>
+                                <input type="number" id="mileage" name="mileage" placeholder="15000">
+                            </div>
+                            <div class="form-group">
+                                <label for="desired_date">Желаемая дата *</label>
+                                <input type="date" id="desired_date" name="desired_date" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="contact_person">Контактное лицо *</label>
+                                <input type="text" id="contact_person" name="contact_person" required
+                                    placeholder="Иванов Иван">
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Телефон *</label>
+                                <input type="tel" id="phone" name="phone" required placeholder="+7 (900) 475-38-38">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="comments">Дополнительная информация</label>
+                            <textarea id="comments" name="comments" rows="4"
+                                placeholder="Опишите проблему или пожелания"></textarea>
+                        </div>
+                        <div class="form-checkbox">
+                            <input type="checkbox" id="agree_personal" name="agree_personal" required>
+                            <label for="agree_personal">Согласие на обработку персональных данных *</label>
+                        </div>
+                        <button type="submit" class="btn-submit">Отправить заявку</button>
+                    </form>
+                </div>
+            </div>
+        </main>
+
+    </div>
+
+
+
+
+    <div class="footer-bottom">
+        <div class="half">&copy;2026 |MotoSphere &trade;</div>
+        <div class="half_text_right">All rights reserved</div>
+    </div>
+
+    <!-- Модальное окно заказа звонка -->
+    <div id="callModal" class="modal-call">
+        <div class="modal-call-content">
+            <span class="close-call-modal">&times;</span>
+            <h2>Заказать звонок</h2>
+            <form id="callRequestForm">
+                <div class="form-group">
+                    <label for="callName">Имя *</label>
+                    <input type="text" id="callName" name="name" required placeholder="Введите ваше имя">
+                </div>
+                <div class="form-group">
+                    <label for="callPhone">Номер телефона *</label>
+                    <input type="tel" id="callPhone" name="phone" required placeholder="+7 (999) 999-99-99">
+                </div>
+                <div class="form-checkbox">
+                    <input type="checkbox" id="agreePersonal" name="agree_personal" required>
+                    <label for="agreePersonal">Согласие на обработку персональных данных *</label>
+                </div>
+                <div class="form-checkbox">
+                    <input type="checkbox" id="agreeMarketing" name="agree_marketing">
+                    <label for="agreeMarketing">Согласие на получение рекламных материалов</label>
+                </div>
+                <button type="submit" class="btn-submit-call">Отправить заявку</button>
+            </form>
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='script_js/services.js') }}"></script>
+    <script src="{{ url_for('static', filename='script_js/js.js') }}"></script>
+</body>
+
+</html>

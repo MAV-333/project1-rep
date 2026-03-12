@@ -1,0 +1,40 @@
+{% extends "admin/base.html" %}
+{% block title %}{% if item %}Редактировать{% else %}Добавить{% endif %} блок{% endblock %}
+{% block content %}
+    <h2>{% if item %}Редактировать блок{% else %}Добавить новый блок{% endif %}</h2>
+    <form method="post">
+        <div class="mb-3">
+            <label for="section" class="form-label">Раздел *</label>
+            <select class="form-select" id="section" name="section" required>
+                <option value="order" {% if item and item.section == 'order' %}selected{% endif %}>Оформление заказа</option>
+                <option value="payment" {% if item and item.section == 'payment' %}selected{% endif %}>Способы оплаты</option>
+                <option value="delivery" {% if item and item.section == 'delivery' %}selected{% endif %}>Способы доставки</option>
+                <option value="regions" {% if item and item.section == 'regions' %}selected{% endif %}>Доставка в регионы</option>
+            </select>
+        </div>
+        <div class="mb-3">
+            <label for="type" class="form-label">Тип блока *</label>
+            <select class="form-select" id="type" name="type" required>
+                <option value="section_heading" {% if item and item.type == 'section_heading' %}selected{% endif %}>Заголовок раздела (h2)</option>
+                <option value="subsection_heading" {% if item and item.type == 'subsection_heading' %}selected{% endif %}>Подзаголовок (h3)</option>
+                <option value="paragraph" {% if item and item.type == 'paragraph' %}selected{% endif %}>Абзац</option>
+                <option value="payment_method_item" {% if item and item.type == 'payment_method_item' %}selected{% endif %}>Элемент способа оплаты</option>
+                <option value="highlight" {% if item and item.type == 'highlight' %}selected{% endif %}>Выделенный текст</option>
+            </select>
+        </div>
+        <div class="mb-3">
+            <label for="content" class="form-label">Содержание *</label>
+            <textarea class="form-control" id="content" name="content" rows="5" required>{{ item.content if item else '' }}</textarea>
+        </div>
+        <div class="mb-3">
+            <label for="icon" class="form-label">Иконка (класс FontAwesome)</label>
+            <input type="text" class="form-control" id="icon" name="icon" value="{{ item.icon if item else '' }}" placeholder="fa-shopping-cart">
+        </div>
+        <div class="mb-3">
+            <label for="sort_order" class="form-label">Порядок сортировки (число)</label>
+            <input type="number" class="form-control" id="sort_order" name="sort_order" value="{{ item.sort_order if item else 0 }}">
+        </div>
+        <button type="submit" class="btn btn-primary">Сохранить</button>
+        <a href="{{ url_for('admin_how_to_buy_list') }}" class="btn btn-secondary">Отмена</a>
+    </form>
+{% endblock %}

@@ -1,0 +1,324 @@
+/* Стили для главной страницы */
+
+.additionally {
+    text-align: center;
+    margin: 0;
+    padding: 10px 0;
+}
+
+.additionally a {
+    color: #ccc;
+    text-decoration: none;
+    margin: 0 15px;
+}
+
+.additionally a:hover {
+    color: white;
+    text-decoration: underline;
+}
+
+/* Контент */
+#content {
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+h2 {
+    margin-bottom: 1.5rem;
+    color: #d43f11;
+}
+
+/* Карточки товаров */
+.product-card {
+    background: rgba(245, 235, 235, 0.15);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.5s;
+    height: 100%;
+    position: relative;
+    z-index: 1;
+}
+
+.product-card:hover {
+    transform: scale(1.01);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    z-index: 100;
+}
+
+.product-img {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.product-info {
+    padding: 1rem;
+}
+
+.product-title {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+}
+
+.product-price {
+    color: #f34915;
+    font-weight: bold;
+    font-size: 1.3rem;
+}
+
+.product-name {
+    color: white;
+    font-size: 1.2rem;
+    line-height: 1.4;
+    min-height: 2.8rem;
+    max-height: 3rem;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    text-overflow: ellipsis;
+    margin: 0 0 10px 0;
+}
+
+/* Строка характеристики */
+.product-char {
+    display: flex;
+    margin: 4px 0;
+    font-size: 1rem;
+    line-height: 1.2;
+    color: #ddd;
+}
+
+.char-label {
+    color: #e9e3e3;
+    font-weight: 300;
+    flex: 0 0 135px;
+    white-space: normal;
+    word-break: break-word;
+    padding-right: 5px;
+}
+
+.char-value {
+    color: #fff;
+    font-weight: 400;
+    flex: 1;
+    word-break: break-word;
+    text-align: right;
+}
+
+.product-description {
+    color: white;
+    font-size: 1rem;
+}
+
+/* Сетка товаров */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;
+    padding: 20px 0 40px;
+    grid-auto-rows: 1fr;
+}
+
+/* Карточка товара */
+.product {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid;
+    border-radius: 8px;
+    overflow: hidden;
+    height: 100%;
+    flex: 1;
+}
+
+.product-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.5s ease;
+    background-color: white;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+.product-footer {
+    margin-top: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 12px;
+    margin-bottom: 9px;
+}
+
+/* Кнопка избранного */
+.favorite-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: white;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 20px;
+    z-index: 10;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #666;
+    transition: all 0.3s;
+}
+
+.favorite-btn.active {
+    color: #ff0000;
+}
+
+.favorite-btn:hover {
+    transform: scale(1.1);
+}
+
+/* Кнопка добавления в корзину */
+.add-to-cart {
+    background: #f34915;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.add-to-cart:hover {
+    background: #d43f11;
+}
+
+/* Блок скидки */
+.product-price-section {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.current-price {
+    color: #f34915;
+    font-weight: bold;
+    font-size: 1.3rem;
+}
+
+.old-price {
+    color: #999;
+    text-decoration: line-through;
+    font-size: 1rem;
+}
+
+.discount-badge {
+    background: #ff5722;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+/* Стили для скидки на главной странице */
+.product-card .product-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 15px;
+    margin-top: auto;
+}
+
+.product-card .add-to-cart {
+    background: #f34915;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background 0.3s;
+    white-space: nowrap;
+}
+
+.product-card .add-to-cart:hover {
+    background: #d43f11;
+}
+
+/* Заголовок магазина */
+.store-title {
+    text-align: center;
+    padding: 5px 20px 30px;
+    background: linear-gradient(135deg, #1a1a1a 0%, #333333 50%, #1a1a1a 100%);
+    border-radius: 10px;
+    color: #d43f11;
+    margin-bottom: 30px;
+}
+
+.main-store-title {
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.store-slogan {
+    font-size: 1.8rem;
+    opacity: 0.8;
+    font-weight: 300;
+}
+
+/* Адаптивность для главной страницы */
+@media (max-width: 768px) {
+    .header-content {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .products-grid {
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 30px;
+        padding: 20px 0;
+    }
+
+
+    .cart-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .cart-item-image {
+        width: 100%;
+        height: 150px;
+    }
+
+    .cart-item-controls {
+        align-self: flex-end;
+    }
+}
+
+.product-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 1rem;
+}

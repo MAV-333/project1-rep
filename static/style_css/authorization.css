@@ -1,0 +1,92 @@
+ /* Дополнительные стили для страницы входа */
+ .login-container {
+     max-width: 400px;
+     margin: 50px auto;
+     padding: 30px;
+     background-color: rgba(255, 255, 255, 0.35);
+     border-radius: 15px;
+     box-shadow: 0 10px 30px rgba(18, 18, 18, 0.3);
+ }
+
+ .login-header {
+     text-align: center;
+     margin-bottom: 30px;
+ }
+
+ .login-header h2 {
+     color: black;
+     margin-bottom: 10px;
+ }
+
+ .login-header p {
+     color: black;
+ }
+
+ .form-actions {
+     display: flex;
+     flex-direction: column;
+     gap: 15px;
+     margin-top: 20px;
+ }
+
+ .remember-forgot {
+     display: flex;
+     justify-content: space-between;
+     align-items: center;
+     margin-bottom: 15px;
+ }
+
+ .remember-me {
+     display: flex;
+     align-items: center;
+     gap: 5px;
+     font-size: 19px;
+     font-weight: 555;
+ }
+
+ .forgot-password {
+     color: white;
+     text-decoration: none;
+ }
+
+ .forgot-password:hover {
+     text-decoration: underline;
+ }
+
+ .register-link {
+     text-align: center;
+     margin-top: 20px;
+     padding-top: 20px;
+     border-top: 1px solid black;
+     font-size: 19px;
+     font-weight: 555;
+ }
+
+ .register:hover {
+     color: rgba(139, 30, 30);
+ }
+
+ .error-message {
+     color: #dc3545;
+     background-color: #f8d7da;
+     border: 2px solid #f5c6cb;
+     border-radius: 4px;
+     padding: 10px;
+     margin-bottom: 15px;
+     display: none;
+ }
+
+ .login-header {
+     font-size: 19px;
+     font-weight: 555;
+ }
+
+ h2,
+ label,
+ p,
+ a,
+ .form-row input,
+ .login-header h2,
+ .login-header p {
+     text-shadow: 0 0 2.5px white;
+ }

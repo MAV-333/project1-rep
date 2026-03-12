@@ -1,0 +1,102 @@
+      /* МОДАЛЬНОЕ ОКНО */
+      .modal {
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          background-color: rgba(0, 0, 0, 0.7);
+          display: none;
+          align-items: center;
+          justify-content: center;
+          z-index: 2000;
+      }
+
+      .modal-content {
+          background: white;
+          padding: 30px;
+          border-radius: 12px;
+          max-width: 500px;
+          width: 90%;
+          max-height: 80vh;
+          overflow-y: auto;
+      }
+
+      .close-modal {
+          float: right;
+          font-size: 28px;
+          font-weight: bold;
+          cursor: pointer;
+          color: #999;
+      }
+
+      .close-modal:hover {
+          color: #333;
+      }
+
+      .tracking-update {
+          border-left: 3px solid rgb(121, 40, 13);
+          padding-left: 15px;
+          margin: 15px 0;
+      }
+
+      .tracking-update .date {
+          font-weight: bold;
+          color: #555;
+      }
+
+      .tracking-update .status {
+          color: rgb(121, 40, 13);
+          font-weight: bold;
+      }
+
+      .tracking-update .desc {
+          color: #333;
+      }
+
+      /*  СТИЛИ ДЛЯ ПРИГЛАШЕНИЯ  */
+      .welcome-message {
+          text-align: center;
+          padding: 50px 20px;
+          background: rgba(255, 255, 255, 0.7);
+          border-radius: 15px;
+      }
+
+      .welcome-message i {
+          font-size: 60px;
+          color: rgb(121, 40, 13);
+          margin-bottom: 20px;
+      }
+
+      .welcome-message h3 {
+          font-size: 28px;
+          margin-bottom: 15px;
+          color: #333;
+      }
+
+      .welcome-message p {
+          font-size: 18px;
+          margin-bottom: 25px;
+          color: #555;
+      }
+
+      .btn {
+          display: inline-block;
+          background: rgb(121, 40, 13);
+          color: white;
+          padding: 12px 30px;
+          border-radius: 8px;
+          text-decoration: none;
+          font-size: 18px;
+          font-weight: 600;
+          transition: all 0.3s ease;
+          border: none;
+          cursor: pointer;
+          margin: 0 10px;
+      }
+
+      .btn:hover {
+          background: rgb(150, 50, 20);
+          transform: translateY(-2px);
+          box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+      }

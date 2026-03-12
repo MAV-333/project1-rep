@@ -1,0 +1,19 @@
+{% extends "admin/base.html" %}
+{% block title %}Заявка на сервис #{{ req.id }}{% endblock %}
+{% block content %}
+    <h2>Детали заявки на сервис #{{ req.id }}</h2>
+    <div class="card">
+        <div class="card-body">
+            <p><strong>Модель:</strong> {{ req.brand_model }}</p>
+            <p><strong>Год выпуска:</strong> {{ req.year or 'не указан' }}</p>
+            <p><strong>Пробег:</strong> {{ req.mileage or 'не указан' }}</p>
+            <p><strong>Контактное лицо:</strong> {{ req.contact_person }}</p>
+            <p><strong>Телефон:</strong> {{ req.phone }}</p>
+            <p><strong>Желаемая дата:</strong> {{ req.desired_date }}</p>
+            <p><strong>Комментарий:</strong> {{ req.comments or 'нет' }}</p>
+            <p><strong>Дата заявки:</strong> {{ req.created_at }}</p>
+            <p><strong>Статус:</strong> {{ req.status }}</p>
+        </div>
+    </div>
+    <a href="{{ url_for('admin_service_requests') }}" class="btn btn-secondary mt-3">Назад к списку</a>
+{% endblock %}

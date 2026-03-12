@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Личный кабинет</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style_css/css.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style_css/profile.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="page-wrapper">
+        <!-- Шапка с навигацией -->
+        <header>
+            <div class="header-container">
+                <nav>
+                    <ul>
+                        <li><a href="{{ url_for('index') }}">Главная</a></li>
+                        <li class="has-submenu">
+                            <a href="{{ url_for('catalog') }}">Каталог</a>
+                        </li>
+                        <li><a href="{{ url_for('contacts') }}">Контакты</a></li>
+                        <li><a href="{{ url_for('services') }}">Услуги</a></li>
+                        <li><a href="{{ url_for('sale') }}">Акции</a></li>
+                        <li><a href="{{ url_for('how_to_buy') }}">Как купить</a></li>
+                        <li><a href="{{ url_for('basket') }}" id="cartLink"><i class="fas fa-shopping-cart"></i>
+                                Корзина</a></li>
+                        <li><a href="{{ url_for('selected_products') }}" id="favoritesLink"><i class="far fa-heart"></i>
+                                Избранные товары</a></li>
+                        <li><a href="{{ url_for('cabinet') }}" id="profileLink"><i class="fas fa-user"></i> Личный
+                                кабинет</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Контейнер для кнопок (расположен под шапкой) -->
+        <div class="actions-container">
+            <div class="header-actions">
+                <a href="#" id="callRequestLink">Заказать звонок</a>
+                <a href="{{ url_for('authorization') }}">Вход/Регистрация</a>
+            </div>
+        </div>
+
+        <!-- Основной контент -->
+        <main class="container">
+            <p class="section-title">Личный кабинет</p>
+            <div class="profile-container" id="profileContainer">
+                <!-- Сюда будет подгружаться контент -->
+            </div>
+        </main>
+        <!-- Модальное окно отслеживания заказа -->
+        <div id="trackModal" class="modal">
+            <div class="modal-content">
+                <span class="close-modal">&times;</span>
+                <h2>Отслеживание заказа <span id="trackOrderNumber"></span></h2>
+                <div id="trackingInfo"></div>
+            </div>
+        </div>
+
+        <!-- Футер (на всю ширину) -->
+        <div class="footer-bottom">
+            <div class="footer-container">
+                <div class="footer-left">&copy;2026 | MotoSphere &trade;</div>
+                <div class="footer-right">All rights reserved</div>
+            </div>
+        </div>
+    </div>
+    <!-- Модальное окно заказа звонка -->
+    <div id="callModal" class="modal-call">
+        <div class="modal-call-content">
+            <span class="close-call-modal">&times;</span>
+            <h2>Заказать звонок</h2>
+            <form id="callRequestForm">
+                <div class="form-group">
+                    <label for="callName">Имя *</label>
+                    <input type="text" id="callName" name="name" required placeholder="Введите ваше имя">
+                </div>
+                <div class="form-group">
+                    <label for="callPhone">Номер телефона *</label>
+                    <input type="tel" id="callPhone" name="phone" required placeholder="+7 (999) 999-99-99">
+                </div>
+                <div class="form-checkbox">
+                    <input type="checkbox" id="agreePersonal" name="agree_personal" required>
+                    <label for="agreePersonal">Согласие на обработку персональных данных *</label>
+                </div>
+                <div class="form-checkbox">
+                    <input type="checkbox" id="agreeMarketing" name="agree_marketing">
+                    <label for="agreeMarketing">Согласие на получение рекламных материалов</label>
+                </div>
+                <button type="submit" class="btn-submit-call">Отправить заявку</button>
+            </form>
+        </div>
+    </div>
+    <script>
+
+        window.authorizationUrl = "{{ url_for('authorization') }}";
+    </script>
+    <script src="{{ url_for('static', filename='script_js/profile.js') }}"></script>
+    <script src="{{ url_for('static', filename='script_js/js.js') }}"></script>
+</body>
+
+</html>
